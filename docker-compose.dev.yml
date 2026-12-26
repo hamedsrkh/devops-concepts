@@ -1,0 +1,32 @@
+name: devops-concepts-dev
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.dev
+    image: devops-concepts:dev
+    init: true
+    ports:
+      - "3000:3000"
+    develop:
+      # Used by "docker compose up --watch".
+      watch:
+        # Copy code changes into the running container.
+        - action: sync
+          path: ./src
+          target: /app/src
+        - action: sync
+          path: ./public
+          target: /app/public
+        - action: sync
+          path: ./tests
+          target: /app/tests
+        - action: sync
+          path: ./next.config.ts
+          target: /app/next.config.ts
+        # Rebuild the image when the packages change.
+        - action: rebuild
+          path: ./package.json
+        - action: rebuild
+          path: ./pnpm-lock.yaml
