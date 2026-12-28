@@ -34,7 +34,7 @@ export default function Home() {
         <div className="px-5 sm:px-8">
           <div className="mx-auto max-w-6xl">
             <h1 className="font-display text-6xl leading-none font-bold text-balance sm:text-8xl">
-              DevOps Concepts
+              Wrong Title
             </h1>
             <p className="mt-4 max-w-xl text-lg leading-relaxed">
               A practice project for learning how code travels from a laptop to a
