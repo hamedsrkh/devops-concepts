@@ -9,11 +9,12 @@ pipeline {
   options {
     timeout(time: 10, unit: 'MINUTES')
     disableConcurrentBuilds(abortPrevious: true)
+    // Shows test colors in the log. Needs the AnsiColor plugin.
+    ansiColor('xterm')
   }
 
   environment {
     CI = 'true'
-    NO_COLOR = '1'
   }
 
   stages {
